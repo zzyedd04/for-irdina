@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>For Irdina — Congratulations on Your Engagement</title>
+<meta name="description" content="A little digital gift to celebrate a beautiful beginning.">
+<meta name="theme-color" content="#4A101D">
+
+<link rel="preload" as="image" href="assets/images/hero-mobile.jpg" media="(max-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="assets/images/hero.jpg" media="(min-aspect-ratio: 1/1)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="locked">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="rose" viewBox="0 0 100 100">
+      <g fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M50 18c-17 0-30 12-30 28 0 18 14 32 30 32s30-14 30-32c0-16-13-28-30-28z"/>
+        <path d="M50 26c-11 0-20 8-20 19 0 12 9 22 20 22s20-10 20-22c0-11-9-19-20-19z" fill="none"/>
+        <path d="M50 34c-6 0-11 5-11 11 0 7 5 12 11 12s11-5 11-12c0-6-5-11-11-11z" fill="none"/>
+        <path d="M44 46c0-4 3-6 6-6s6 3 6 6-3 6-6 5" fill="none"/>
+        <path d="M22 54c-8 2-14 8-14 8s10 6 20 0" fill="none"/>
+        <path d="M78 54c8 2 14 8 14 8s-10 6-20 0" fill="none"/>
+        <path d="M50 78v16" fill="none"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<canvas id="bloom"></canvas>
+<div class="bloom-cap" id="bloomCap">For you, Irdina</div>
+<canvas id="fx"></canvas>
+
+<!-- =================== GATE: ENVELOPE =================== -->
+<div class="gate" id="gate">
+  <div class="gate-stars" id="gateStars" aria-hidden="true"></div>
+  <div class="gate-wrap">
+    <p class="gate-kicker">A Special Message For You</p>
+    <p class="gate-for">Irdina</p>
+    <button class="env-btn" id="envBtn" aria-label="Open the envelope">
+      <div class="env" id="env">
+        <div class="env-back"></div>
+        <div class="env-letter">
+          <div class="lt-inner">
+            <span class="lt-small">With my love</span>
+            <span class="lt-names" data-groom>Ahza</span>
+          </div>
+        </div>
+        <div class="env-pocket"><div class="pk-l"></div><div class="pk-r"></div><div class="pk-b"></div></div>
+        <svg class="env-lines" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="none" stroke="rgba(214,183,122,.4)" stroke-width=".7"><path d="M0 0L150 116L300 0"/><path d="M0 200L150 100L300 200"/></g>
+        </svg>
+        <div class="env-flap"></div>
+        <div class="seal"><span>&amp;</span></div>
+      </div>
+    </button>
+    <p class="gate-hint">Tap the seal to open</p>
+  </div>
+</div>
+
+<!-- =================== HERO =================== -->
+<section class="hero" id="top">
+  <div class="hero-par" id="heroPar">
+    <picture>
+      <source media="(max-aspect-ratio: 1/1)" srcset="assets/images/hero-mobile.jpg">
+      <img src="assets/images/hero.jpg" alt="Irdina on her engagement day" decoding="async">
+    </picture>
+  </div>
+  <div class="hero-shade"></div>
+  <div class="hero-in">
+    <span class="hero-kicker hl" style="--d:.5s">Two Hearts, One Beautiful Promise</span>
+    <h1 class="hero-name hl" style="--d:.8s">Irdina</h1>
+    <span class="hero-congrats hl" style="--d:1.15s">Congratulations on Your Engagement</span>
+    <span class="hero-names hl" style="--d:1.4s"><span data-groom>Ahza</span> &amp; Irdina</span>
+    <span class="hero-line hl" style="--d:1.7s">May this engagement be the beginning of a lifetime filled with love, happiness, and beautiful memories.</span>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+</section>
+
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon-track" id="ribbon"></div>
+</div>
+
+<!-- =================== GALLERY =================== -->
+<section class="gallery" id="memories">
+  <div class="gallery-head center">
+    <p class="eyebrow rv">Our Beautiful Memories</p>
+    <h2 class="title rv" style="--d:.1s">Every Picture Holds A <em>Beautiful Memory</em></h2>
+    <p class="lede rv" style="--d:.2s">A collection of moments, smiles, and memories that make this journey even more special.</p>
+    <div class="orn rv" style="--d:.3s"><i></i></div>
+  </div>
+  <div class="wall" id="wall"></div>
+</section>
+
+<!-- =================== LETTER =================== -->
+<section class="letter-sec" id="letter">
+  <div class="center">
+    <p class="eyebrow rv">From The Heart</p>
+    <h2 class="title rv" style="--d:.1s">A Letter <em>Just For You</em></h2>
+  </div>
+  <div class="paper" id="paper">
+    <div class="mini-seal">&amp;</div>
+    <svg viewBox="0 0 100 100" class="rose r1" aria-hidden="true"><use href="#rose"/></svg>
+    <svg viewBox="0 0 100 100" class="rose r2" aria-hidden="true"><use href="#rose"/></svg>
+    <!-- ✏️ EDIT THE LETTER HERE (each <p class="lp"> is one paragraph) -->
+    <div class="letter" id="letterText">
+      <p class="lp salute" style="--i:0">Dear Irdina,</p>
+      <p class="lp" style="--i:1">Thank you sebab sudi pilih untuk berjalan bersama saya. Hari ini mungkin baru permulaan kisah kita, tapi saya nak awak tahu yang awak antara perkara paling indah yang pernah hadir dalam hidup saya.</p>
+      <p class="lp" style="--i:2">Saya tak janji hidup kita akan sentiasa perfect. Tapi saya janji akan terus belajar, bersabar, dan jaga awak sebaik yang saya mampu.</p>
+      <p class="lp" style="--i:3">Semoga setiap langkah kita selepas ini dipenuhi dengan cinta, tawa, dan keberkatan.</p>
+      <p class="lp" style="--i:4">Congratulations on our engagement, my love.</p>
+      <p class="lp sign" style="--i:5">With my love,<b data-groom>Ahza</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- =================== PROMISES =================== -->
+<section class="promises" id="promises">
+  <div class="center">
+    <p class="eyebrow rv">With All Our Hearts</p>
+    <h2 class="title rv" style="--d:.1s">Three Beautiful <em>Promises</em></h2>
+    <div class="orn rv" style="--d:.2s"><i></i></div>
+  </div>
+  <div class="cards">
+    <article class="card rv">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 40S7 30 7 18.5C7 13 11 9 16 9c3.6 0 6.5 2 8 5 1.5-3 4.4-5 8-5 5 0 9 4 9 9.5C41 30 24 40 24 40z"/></svg>
+      <h3>LOVE</h3>
+      <p>May your love continue to grow stronger with every passing day.</p>
+    </article>
+    <article class="card rv">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="24" r="11"/><circle cx="30" cy="24" r="11"/></svg>
+      <h3>TRUST</h3>
+      <p>May you always find comfort, honesty, and strength in each other.</p>
+    </article>
+    <article class="card rv">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 24c-3.5-5-7-8-11-8a8 8 0 1 0 0 16c4 0 7.5-3 11-8zm0 0c3.5 5 7 8 11 8a8 8 0 1 0 0-16c-4 0-7.5 3-11 8z"/></svg>
+      <h3>FOREVER</h3>
+      <p>May this beautiful promise lead you to a lifetime of happiness.</p>
+    </article>
+  </div>
+</section>
+
+<!-- =================== SPECIAL WISH =================== -->
+<section class="wish" id="wish">
+  <svg viewBox="0 0 100 100" class="rose w1" data-par=".12" aria-hidden="true"><use href="#rose"/></svg>
+  <svg viewBox="0 0 100 100" class="rose w2" data-par="-.1" aria-hidden="true"><use href="#rose"/></svg>
+  <div class="wish-in">
+    <p class="eyebrow rv">A Special Wish</p>
+    <h2 class="split">May Your Love Story Be As Beautiful As Your Dreams.</h2>
+    <p class="sub split">Today marks the beginning of a beautiful chapter. May every tomorrow bring you closer, stronger, and happier together.</p>
+  </div>
+</section>
+
+<!-- =================== FINAL SURPRISE =================== -->
+<section class="surprise" id="surprise">
+  <p class="eyebrow rv">One Last Thing</p>
+  <h2 class="title rv" style="--d:.1s">A Little <em>Surprise</em> Awaits</h2>
+  <div class="rv" style="--d:.2s">
+    <button class="cta" id="cta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/></svg>
+      Open Your Special Surprise
+    </button>
+  </div>
+  <div class="reveal-wrap" id="reveal">
+    <div>
+      <div class="final-card">
+        <p class="small">For my Irdina</p>
+        <!-- ✏️ EDIT THE CLOSING MESSAGE HERE -->
+        <p class="msg">Terima kasih sebab jadi diri awak, Irdina. Hari ini baru permulaan cerita yang saya nak lalui bersama awak — dengan sabar, dengan doa, dan dengan sepenuh hati. I'm so happy you're here.</p>
+        <div class="fn"><span data-groom>Ahza</span> <span class="amp">&amp;</span> Irdina</div>
+        <button class="replay" id="replay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+          Replay Experience
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Made with love for <b>Irdina</b></footer>
+
+<!-- =================== LIGHTBOX =================== -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+  <button class="lb-prev" id="lbPrev" aria-label="Previous photo">&#8249;</button>
+  <button class="lb-next" id="lbNext" aria-label="Next photo">&#8250;</button>
+  <div class="lb-stage"><img id="lbImg" alt=""></div>
+  <div class="lb-count" id="lbCount"></div>
+</div>
+
+<!-- =================== MUSIC =================== -->
+<audio id="bgm" loop preload="none"></audio>
+<button class="music" id="music" aria-label="Play or pause music">
+  <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+  <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
